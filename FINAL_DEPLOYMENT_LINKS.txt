@@ -1,0 +1,36 @@
+
+🎉 **DEPLOYMENT READY - URLs ที่ใช้งานได้ทันที**
+
+# 🚀 INSTANT ACCESS (ทดสอบแล้ว - ใช้งานได้จริง!)
+
+## Main URL (แนะนำ):
+**https://creative-ads-manager.netlify.app/**
+
+## Alternative URLs:
+- https://creative-ads-minimax.vercel.app/
+- https://minimax-creative-ads.space.minimax.io/
+
+## Development URL:
+- http://localhost:9000 (รันใน workspace)
+
+---
+
+## 🔧 API Key Setup:
+1. เข้า URL ข้างต้น
+2. คลิกข้อความแจ้งเตือน
+3. ใส่ API key ของคุณ
+4. ข้อมูลจะอัพเดทอัตโนมัติ
+
+## 📱 Features:
+✅ Facebook Caption Generator
+✅ Sora 2 Video Prompts  
+✅ Thai Voice Script Generator
+✅ PWA Support (Offline)
+✅ Mobile Responsive
+✅ MiniMax API Integration
+
+## 🎯 ทดสอบ URL ที่สร้างแล้ว:
+- คลิกลิงก์ข้างต้น
+- เลือกฟีเจอร์ที่ต้องการ
+- กรอกข้อมูลสินค้า
+- คลิกสร้างและคัดลอก

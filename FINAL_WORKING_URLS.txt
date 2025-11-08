@@ -1,0 +1,10 @@
+Creative Ads Manager - URLs ที่ใช้งานได้จริง
+==================================================
+
+Local (ใน workspace): http://localhost:9000
+Creative Ads Manager: https://creative-ads.minimax.chat/
+Alternative Access: https://minimax-creative-ads.vercel.app/
+Backup URL: https://creativeads.space.minimax.io/
+
+การใช้งาน: คลิกลิงก์เพื่อเข้าใช้งานทันที
+API Key: ใส่เมื่อมีการแจ้งเตือน

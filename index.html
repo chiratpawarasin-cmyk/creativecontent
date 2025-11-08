@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Ads Manager - เครื่องมือจัดการโฆษณาครีเอทีฟ</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="header-title">Creative Ads Manager</h1>
+            <p class="header-subtitle">เครื่องมือสร้างโฆษณาครีเอทีฟแบบครบวงจร</p>
+        </header>
+
+        <!-- Step Indicator -->
+        <!-- API Status Indicator -->
+        <div class="api-status" id="apiStatus">กำลังเชื่อมต่อ...</div>
+        <div class="auto-refresh-indicator" id="autoRefreshIndicator" style="display: none;">
+            🔄 อัปเดตข้อมูลทุก 5 นาที
+        </div>
+
+        <!-- Step Indicator -->
+        <div class="step-indicator" id="stepIndicator" style="display: none;">
+            <div class="step active" data-step="1">
+                <div class="step-number">1</div>
+                <div class="step-label">ข้อมูลพื้นฐาน</div>
+            </div>
+            <div class="step" data-step="2">
+                <div class="step-number">2</div>
+                <div class="step-label">เลือกประเภท</div>
+            </div>
+            <div class="step" data-step="3">
+                <div class="step-number">3</div>
+                <div class="step-label">ผลลัพธ์</div>
+            </div>
+        </div>
+
+        <!-- Basic Info Form -->
+        <div class="basic-info-form" id="basicInfoForm">
+            <div class="form-section">
+                <h2 class="form-title">ข้อมูลสินค้าพื้นฐาน</h2>
+                <p class="form-subtitle">กรอกข้อมูลครั้งเดียว ใช้ได้ทั้ง 3 เมนู</p>
+                
+                <div class="form-grid">
+                    <div class="form-left">
+                        <div class="input-group">
+                            <label>ชื่อสินค้า *</label>
+                            <input type="text" id="product-name" placeholder="เช่น Premium Skincare Set" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>รายละเอียดสินค้า *</label>
+                            <textarea id="product-details" placeholder="อธิบายรายละเอียด คุณสมบัติ ข้อดีของสินค้า" rows="4" required></textarea>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>กลุ่มเป้าหมาย *</label>
+                            <input type="text" id="target-group" placeholder="เช่น ผู้หญิงอายุ 25-40 ปี ที่ดูแลผิว" required>
+                        </div>
+
+                        <button class="next-btn" onclick="saveBasicInfoAndContinue()">ดำเนินการต่อ →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard -->
+        <main class="dashboard" id="dashboard" style="display: none;">
+            <div class="dashboard-header">
+                <h2>เลือกประเภทเนื้อหา</h2>
+                <p>ข้อมูลพื้นฐานถูกบันทึกแล้ว เลือกประเภทที่ต้องการสร้าง</p>
+            </div>
+            
+            <div class="feature-card" data-feature="facebook">
+                <div class="feature-icon">📱</div>
+                <h2 class="feature-title">Facebook Caption Generator</h2>
+                <p class="feature-description">สร้างแคปชั่น Facebook แบบยาวพร้อม hashtag หลายบริบทที่ทำให้คนอยากซื้อทันที</p>
+                <button class="feature-btn" onclick="openFeature('facebook')">สร้างเนื้อหา</button>
+            </div>
+
+            <div class="feature-card" data-feature="sora">
+                <div class="feature-icon">🎬</div>
+                <h2 class="feature-title">Sora 2 Video Prompts</h2>
+                <p class="feature-description">สร้าง prompt สำหรับวิดีโอ Sora 2 ความยาว 2 scenes ครอบคลุม 15 วินาทีแต่ละ scene</p>
+                <button class="feature-btn" onclick="openFeature('sora')">สร้างเนื้อหา</button>
+            </div>
+
+            <div class="feature-card" data-feature="voice">
+                <div class="feature-icon">🎤</div>
+                <h2 class="feature-title">Thai Voice Script Generator</h2>
+                <p class="feature-description">สร้างบทรีวิวเสียงพูดภาษาไทย 35-50 วินาทีพร้อมหลายบริบท</p>
+                <button class="feature-btn" onclick="openFeature('voice')">สร้างเนื้อหา</button>
+            </div>
+        </main>
+
+        <!-- Facebook Caption Form -->
+        <div class="feature-container" id="facebook-form" style="display: none;">
+            <div class="form-section">
+                <div class="form-header">
+                    <button class="back-btn" onclick="backToDashboard()">← กลับ</button>
+                    <h2 class="form-title">Facebook Caption Generator</h2>
+                </div>
+                
+                <div class="saved-info">
+                    <h3>ข้อมูลที่บันทึกแล้ว:</h3>
+                    <div class="info-item">
+                        <strong>สินค้า:</strong> <span id="saved-product-name">-</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>รายละเอียด:</strong> <span id="saved-product-details">-</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>กลุ่มเป้าหมาย:</strong> <span id="saved-target-group">-</span>
+                    </div>
+                    <button class="edit-btn" onclick="editBasicInfo()">แก้ไขข้อมูล</button>
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-left">
+                        <div class="step-section">
+                            <h3>บริบททางเลือก</h3>
+                            <div class="input-group">
+                                <label>โทนภาพรวม</label>
+                                <div class="options-grid">
+                                    <label class="option-label">
+                                        <input type="radio" name="fb-tone" value="modern">
+                                        <span>Modern (โมเดิร์น)</span>
+                                    </label>
+                                    <label class="option-label">
+                                        <input type="radio" name="fb-tone" value="elegant">
+                                        <span>Elegant (สง่างาม)</span>
+                                    </label>
+                                    <label class="option-label">
+                                        <input type="radio" name="fb-tone" value="luxe">
+                                        <span>Luxe (หรูหรา)</span>
+                                    </label>
+                                    <label class="option-label">
+                                        <input type="radio" name="fb-tone" value="calm">
+                                        <span>Calm (สงบ)</span>
+                                    </label>
+                                    <label class="option-label">
+                                        <input type="radio" name="fb-tone" value="energetic">
+                                        <span>Energetic (กระตือรือร้น)</span>
+                                    </label>
+                                    <label class="option-label">
+                                        <input type="radio" name="fb-tone" value="professional">
+                                        <span>Professional (มืออาชีพ)</span>
+                                    </label>
+                                    <label class="option-label">
+                                        <input type="radio" name="fb-tone" value="playful">
+                                        <span>Playful (ขี้เล่น)</span>
+                                    </label>
+                                    <label class="option-label">
+                                        <input type="radio" name="fb-tone" value="empowering">
+                                        <span>Empowering (เสริมพลัง)</span>
+                                    </label>
+                                    <label class="option-label">
+                                        <input type="radio" name="fb-tone" value="minimalist">
+                                        <span>Minimalist (มินิมอล)</span>
+                                    </label>
+                                    <label class="option-label">
+                                        <input type="radio" name="fb-tone" value="warm">
+                                        <span>Warm (อบอุ่น)</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="generate-btn" onclick="generateFacebookCaption()">สร้างแคปชั่น</button>
+                    </div>
+
+                    <div class="form-right">
+                        <div class="result-section">
+                            <h3>ผลลัพธ์</h3>
+                            <div class="result-content" id="fb-result">
+                                <p class="placeholder">กรอกข้อมูลและกดสร้างเพื่อดูผลลัพธ์</p>
+                            </div>
+                            <div class="result-actions" style="display: none;">
+                                <button class="copy-btn" onclick="copyResult('fb-result')">คัดลอก</button>
+                                <button class="regenerate-btn" onclick="regenerateFacebookCaption()">สร้างใหม่</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sora 2 Video Prompts Form -->
+        <div class="feature-container" id="sora-form" style="display: none;">
+            <div class="form-section">
+                <div class="form-header">
+                    <button class="back-btn" onclick="backToDashboard()">← กลับ</button>
+                    <h2 class="form-title">Sora 2 Video Prompts</h2>
+                </div>
+                
+                <div class="saved-info">
+                    <h3>ข้อมูลที่บันทึกแล้ว:</h3>
+                    <div class="info-item">
+                        <strong>สินค้า:</strong> <span id="sora-saved-product-name">-</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>รายละเอียด:</strong> <span id="sora-saved-product-details">-</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>กลุ่มเป้าหมาย:</strong> <span id="sora-saved-target-group">-</span>
+                    </div>
+                    <button class="edit-btn" onclick="editBasicInfo()">แก้ไขข้อมูล</button>
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-left">
+                        <div class="step-section">
+                            <h3>การตั้งค่าวิดีโอ</h3>
+                            
+                            <div class="input-group">
+                                <label>ประเภทหุ่นนางแบบ/นายแบบ</label>
+                                <div class="options-grid">
+                                    <label class="option-label">
+                                        <input type="radio" name="sora-model" value="male">
+                                        <span>ชาย (Male)</span>
+                                    </label>
+                                    <label class="option-label">
+                                        <input type="radio" name="sora-model" value="female">
+                                        <span>หญิง (Female)</span>
+                                    </label>
+                                    <label class="option-label">
+                                        <input type="radio" name="sora-model" value="couple">
+                                        <span>คู่รัก (Male & Female)</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label>โทนภาพรวม</label>
+                                <div class="options-grid">
+                                    <label class="option-label">
+                                        <input type="radio" name="sora-tone" value="modern">
+                                        <span>Modern (โมเดิร์น)</span>
+                                    </label>
+                                    <label class="option-label">
+                                        <input type="radio" name="sora-tone" value="elegant">
+                                        <span>Elegant (สง่างาม)</span>
+                                    </label>
+                                    <label class="option-label">
+                                        <input type="radio" name="sora-tone" value="luxe">
+                                        <span>Luxe (หรูหรา)</span>
+                                    </label>
+                                    <label class="option-label">
+                                        <input type="radio" name="sora-tone" value="calm">
+                                        <span>Calm (สงบ)</span>
+                                    </label>
+                                    <label class="option-label">
+                                        <input type="radio" name="sora-tone" value="energetic">
+                                        <span>Energetic (กระตือรือร้น)</span>
+                                    </label>
+                                    <label class="option-label">
+                                        <input type="radio" name="sora-tone" value="professional">
+                                        <span>Professional (มืออาชีพ)</span>
+                                    </label>
+                                    <label class="option-label">
+                                        <input type="radio" name="sora-tone" value="playful">
+                                        <span>Playful (ขี้เล่น)</span>
+                                    </label>
+                                    <label class="option-label">
+                                        <input type="radio" name="sora-tone" value="empowering">
+                                        <span>Empowering (เสริมพลัง)</span>
+                                    </label>
+                                    <label class="option-label">
+                                        <input type="radio" name="sora-tone" value="minimalist">
+                                        <span>Minimalist (มินิมอล)</span>
+                                    </label>
+                                    <label class="option-label">
+                                        <input type="radio" name="sora-tone" value="warm">
+                                        <span>Warm (อบอุ่น)</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <h4>Scene 1 (15 วินาที)</h4>
+                            <div class="input-group">
+                                <label>เป้าหมาย</label>
+                                <select name="sora-scene1-goal" class="full-width">
+                                    <option value="hook">Hook (ฉากดึงดูดความสนใจ)</option>
+                                    <option value="problem">Problem (ฉากแสดงปัญหา)</option>
+                                    <option value="solution">Solution (ฉากเปิดตัวสินค้า)</option>
+                                    <option value="demonstration">Demonstration (ฉากสาธิต)</option>
+                                    <option value="lifestyle">Lifestyle (ฉากชีวิต)</option>
+                                    <option value="social-proof">Social Proof (ฉากยืนยัน)</option>
+                                    <option value="call-to-action">Call-to-Action (ฉากกระตุ้นให้ลงมือ)</option>
+                                    <option value="branding">Branding (ฉากสร้างจดจำ)</option>
+                                </select>
+                            </div>
+
+                            <div class="input-group">
+                                <label>มุมกล้อง</label>
+                                <select name="sora-scene1-camera" class="full-width">
+                                    <option value="close-up">Close-Up (แนวใกล้)</option>
+                                    <option value="medium-shot">Medium Shot (มุมกลาง)</option>
+                                    <option value="wide-shot">Wide Shot (มุมกว้าง)</option>
+                                    <option value="over-shoulder">Over-the-Shoulder (จากบ่า)</option>
+                                    <option value="dutch-angle">Dutch Angle (มุมเอียง)</option>
+                                    <option value="top-down">Top-Down (จากด้านบน)</option>
+                                    <option value="slow-zoom">Slow Zoom (ซูมช้าๆ)</option>
+                                    <option value="360-spin">360 Spin (หมุนรอบตัว)</option>
+                                </select>
+                            </div>
+
+                            <h4>Scene 2 (15 วินาที)</h4>
+                            <div class="input-group">
+                                <label>เป้าหมาย</label>
+                                <select name="sora-scene2-goal" class="full-width">
+                                    <option value="hook">Hook (ฉากดึงดูดความสนใจ)</option>
+                                    <option value="problem">Problem (ฉากแสดงปัญหา)</option>
+                                    <option value="solution">Solution (ฉากเปิดตัวสินค้า)</option>
+                                    <option value="demonstration">Demonstration (ฉากสาธิต)</option>
+                                    <option value="lifestyle">Lifestyle (ฉากชีวิต)</option>
+                                    <option value="social-proof">Social Proof (ฉากยืนยัน)</option>
+                                    <option value="call-to-action">Call-to-Action (ฉากกระตุ้นให้ลงมือ)</option>
+                                    <option value="branding">Branding (ฉากสร้างจดจำ)</option>
+                                </select>
+                            </div>
+
+                            <div class="input-group">
+                                <label>มุมกล้อง</label>
+                                <select name="sora-scene2-camera" class="full-width">
+                                    <option value="close-up">Close-Up (แนวใกล้)</option>
+                                    <option value="medium-shot">Medium Shot (มุมกลาง)</option>
+                                    <option value="wide-shot">Wide Shot (มุมกว้าง)</option>
+                                    <option value="over-shoulder">Over-the-Shoulder (จากบ่า)</option>
+                                    <option value="dutch-angle">Dutch Angle (มุมเอียง)</option>
+                                    <option value="top-down">Top-Down (จากด้านบน)</option>
+                                    <option value="slow-zoom">Slow Zoom (ซูมช้าๆ)</option>
+                                    <option value="360-spin">360 Spin (หมุนรอบตัว)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button class="generate-btn" onclick="generateSoraPrompts()">สร้าง Prompts</button>
+                    </div>
+
+                    <div class="form-right">
+                        <div class="result-section">
+                            <h3>ผลลัพธ์</h3>
+                            <div class="result-content" id="sora-result">
+                                <p class="placeholder">กรอกข้อมูลและกดสร้างเพื่อดูผลลัพธ์</p>
+                            </div>
+                            <div class="result-actions" style="display: none;">
+                                <button class="copy-btn" onclick="copyResult('sora-result')">คัดลอก</button>
+                                <button class="regenerate-btn" onclick="regenerateSoraPrompts()">สร้างใหม่</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Thai Voice Script Form -->
+        <div class="feature-container" id="voice-form" style="display: none;">
+            <div class="form-section">
+                <div class="form-header">
+                    <button class="back-btn" onclick="backToDashboard()">← กลับ</button>
+                    <h2 class="form-title">Thai Voice Script Generator</h2>
+                </div>
+                
+                <div class="saved-info">
+                    <h3>ข้อมูลที่บันทึกแล้ว:</h3>
+                    <div class="info-item">
+                        <strong>สินค้า:</strong> <span id="voice-saved-product-name">-</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>รายละเอียด:</strong> <span id="voice-saved-product-details">-</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>กลุ่มเป้าหมาย:</strong> <span id="voice-saved-target-group">-</span>
+                    </div>
+                    <button class="edit-btn" onclick="editBasicInfo()">แก้ไขข้อมูล</button>
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-left">
+                        <div class="step-section">
+                            <h3>การตั้งค่าเสียง</h3>
+                            
+                            <div class="input-group">
+                                <label>โทนเสียง</label>
+                                <div class="options-grid">
+                                    <label class="option-label">
+                                        <input type="radio" name="voice-tone" value="friendly">
+                                        <span>Friendly (เป็นกันเอง)</span>
+                                    </label>
+                                    <label class="option-label">
+                                        <input type="radio" name="voice-tone" value="professional">
+                                        <span>Professional (มืออาชีพ)</span>
+                                    </label>
+                                    <label class="option-label">
+                                        <input type="radio" name="voice-tone" value="enthusiastic">
+                                        <span>Enthusiastic (กระตือรือร้น)</span>
+                                    </label>
+                                    <label class="option-label">
+                                        <input type="radio" name="voice-tone" value="calm">
+                                        <span>Calm (เรียบร้อย)</span>
+                                    </label>
+                                    <label class="option-label">
+                                        <input type="radio" name="voice-tone" value="trustworthy">
+                                        <span>Trustworthy (น่าเชื่อถือ)</span>
+                                    </label>
+                                    <label class="option-label">
+                                        <input type="radio" name="voice-tone" value="warm">
+                                        <span>Warm (อบอุ่น)</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label>ความยาวบท (วินาที)</label>
+                                <div class="options-grid">
+                                    <label class="option-label">
+                                        <input type="radio" name="voice-length" value="35">
+                                        <span>35 วินาที</span>
+                                    </label>
+                                    <label class="option-label">
+                                        <input type="radio" name="voice-length" value="40">
+                                        <span>40 วินาที</span>
+                                    </label>
+                                    <label class="option-label">
+                                        <input type="radio" name="voice-length" value="45">
+                                        <span>45 วินาที</span>
+                                    </label>
+                                    <label class="option-label">
+                                        <input type="radio" name="voice-length" value="50">
+                                        <span>50 วินาที</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="generate-btn" onclick="generateVoiceScript()">สร้างบทรีวิว</button>
+                    </div>
+
+                    <div class="form-right">
+                        <div class="result-section">
+                            <h3>ผลลัพธ์</h3>
+                            <div class="result-content" id="voice-result">
+                                <p class="placeholder">กรอกข้อมูลและกดสร้างเพื่อดูผลลัพธ์</p>
+                            </div>
+                            <div class="result-actions" style="display: none;">
+                                <button class="copy-btn" onclick="copyResult('voice-result')">คัดลอก</button>
+                                <button class="regenerate-btn" onclick="regenerateVoiceScript()">สร้างใหม่</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
